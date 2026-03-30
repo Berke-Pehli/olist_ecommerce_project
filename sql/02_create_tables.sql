@@ -146,13 +146,23 @@ CREATE TABLE IF NOT EXISTS payments (
        - Review text fields may contain many NULL values.
 -------------------------------------------------------------------------- */
 CREATE TABLE IF NOT EXISTS reviews (
-    review_id VARCHAR(50) PRIMARY KEY,
-    order_id VARCHAR(50) NOT NULL,
+    review_row_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    review_id VARCHAR(50),
+    order_id VARCHAR(50)
+        CHARACTER SET utf8mb4
+        COLLATE utf8mb4_0900_ai_ci
+        NOT NULL,
     review_score INT,
-    review_comment_title TEXT,
-    review_comment_message TEXT,
+    review_comment_title TEXT
+        CHARACTER SET utf8mb4
+        COLLATE utf8mb4_unicode_ci,
+    review_comment_message TEXT
+        CHARACTER SET utf8mb4
+        COLLATE utf8mb4_unicode_ci,
     review_creation_date DATETIME,
     review_answer_timestamp DATETIME,
+    INDEX idx_reviews_review_id (review_id),
+    INDEX idx_reviews_order_id (order_id),
     CONSTRAINT fk_reviews_order
         FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
