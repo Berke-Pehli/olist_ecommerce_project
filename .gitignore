@@ -2,6 +2,12 @@
 .DS_Store
 ../.DS_Store
 
+# Generated export files
+data/exports/
+
+# Raw data files
+data/raw/*.csv
+
 # Python
 __pycache__/
 *.pyc
@@ -22,6 +28,3 @@ env/
 
 # Power BI lock files
 *.pbix.lock
-
-# Raw data files
-data/raw/*.csv
